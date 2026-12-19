@@ -1,0 +1,2069 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>İnci &amp; Mert • 2024–2026 Wrapped</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================================
+       TEMEL AYARLAR & TEMA DEĞİŞKENLERİ (SIFIR filter: blur() - GPU GÜVENLİ)
+    ========================================================================= */
+    :root {
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-display: 'Outfit', 'Inter', sans-serif;
+      --bg-base: #070510;
+      --text-main: #ffffff;
+      --text-muted: rgba(255, 255, 255, 0.74);
+      --glass-bg: rgba(255, 255, 255, 0.08);
+      --glass-border: rgba(255, 255, 255, 0.16);
+      --pink: #ec4899;
+      --rose: #f43f5e;
+      --purple: #a855f7;
+      --indigo: #6366f1;
+      --amber: #f59e0b;
+      --emerald: #10b981;
+      --cyan: #06b6d4;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      overflow: hidden;
+      overscroll-behavior: none;
+    }
+
+    /* Arka Plan Parçacık & Kalp Canvasları */
+    #ambient-canvas,
+    #hearts-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    #ambient-canvas { z-index: 1; opacity: 0.75; }
+    #hearts-canvas { z-index: 25; }
+
+    /* =========================================================================
+       REELS / TIKTOK DİKEY KAYDIRMA KONTEYNERİ
+    ========================================================================= */
+    .reels-container {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      height: 100dvh;
+      overflow-y: auto;
+      overflow-x: hidden;
+      scroll-snap-type: y mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .reels-container::-webkit-scrollbar {
+      display: none;
+    }
+
+    .slide {
+      position: relative;
+      width: 100%;
+      height: 100dvh;
+      min-height: 100dvh;
+      max-height: 100dvh;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 18px;
+      text-align: center;
+    }
+
+    .slide-inner {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* =========================================================================
+       GPU-GÜVENLİ KATMANLI ARKA PLAN TEMALARI (filter: blur KULLANILMAZ)
+    ========================================================================= */
+    .theme-hero {
+      background:
+        radial-gradient(circle at 18% 18%, rgba(236, 72, 153, 0.34) 0%, transparent 52%),
+        radial-gradient(circle at 84% 82%, rgba(139, 92, 246, 0.34) 0%, transparent 54%),
+        linear-gradient(160deg, #130824 0%, #090514 55%, #19091f 100%);
+    }
+    .theme-prep-rose {
+      background:
+        radial-gradient(circle at 50% 35%, rgba(244, 63, 94, 0.28) 0%, transparent 56%),
+        linear-gradient(170deg, #17081c 0%, #080510 100%);
+    }
+    .theme-date {
+      background:
+        radial-gradient(circle at 82% 20%, rgba(244, 63, 94, 0.34) 0%, transparent 50%),
+        radial-gradient(circle at 16% 80%, rgba(245, 158, 11, 0.24) 0%, transparent 52%),
+        linear-gradient(165deg, #1d0919 0%, #0b0514 55%, #160922 100%);
+    }
+    .theme-prep-wa {
+      background:
+        radial-gradient(circle at 50% 40%, rgba(16, 185, 129, 0.26) 0%, transparent 56%),
+        linear-gradient(170deg, #061b17 0%, #070912 100%);
+    }
+    .theme-wa {
+      background:
+        radial-gradient(circle at 15% 22%, rgba(16, 185, 129, 0.28) 0%, transparent 50%),
+        radial-gradient(circle at 85% 80%, rgba(6, 182, 212, 0.22) 0%, transparent 52%),
+        linear-gradient(160deg, #071b1a 0%, #070b14 55%, #0c1324 100%);
+    }
+    .theme-prep-songs {
+      background:
+        radial-gradient(circle at 50% 38%, rgba(168, 85, 247, 0.30) 0%, transparent 56%),
+        linear-gradient(170deg, #160929 0%, #080512 100%);
+    }
+    .theme-songs {
+      background:
+        radial-gradient(circle at 82% 18%, rgba(168, 85, 247, 0.34) 0%, transparent 52%),
+        radial-gradient(circle at 18% 82%, rgba(236, 72, 153, 0.28) 0%, transparent 52%),
+        linear-gradient(160deg, #17092a 0%, #0a0616 55%, #1d0924 100%);
+    }
+    .theme-prep-places {
+      background:
+        radial-gradient(circle at 50% 38%, rgba(6, 182, 212, 0.26) 0%, transparent 56%),
+        linear-gradient(170deg, #071926 0%, #070814 100%);
+    }
+    .theme-places {
+      background:
+        radial-gradient(circle at 20% 20%, rgba(6, 182, 212, 0.30) 0%, transparent 50%),
+        radial-gradient(circle at 84% 82%, rgba(99, 102, 241, 0.28) 0%, transparent 54%),
+        linear-gradient(160deg, #071a29 0%, #090b1a 55%, #120c2b 100%);
+    }
+    .theme-prep-memories {
+      background:
+        radial-gradient(circle at 50% 38%, rgba(245, 158, 11, 0.24) 0%, transparent 56%),
+        linear-gradient(170deg, #1c1021 0%, #080511 100%);
+    }
+    .theme-memories {
+      background:
+        radial-gradient(circle at 20% 18%, rgba(236, 72, 153, 0.28) 0%, transparent 50%),
+        radial-gradient(circle at 82% 84%, rgba(245, 158, 11, 0.22) 0%, transparent 52%),
+        linear-gradient(160deg, #1b0a20 0%, #0a0614 55%, #190e1f 100%);
+    }
+    .theme-prep-pengu {
+      background:
+        radial-gradient(circle at 50% 40%, rgba(56, 189, 248, 0.26) 0%, transparent 56%),
+        linear-gradient(170deg, #08182a 0%, #090717 100%);
+    }
+    .theme-pengu {
+      background:
+        radial-gradient(circle at 20% 22%, rgba(56, 189, 248, 0.30) 0%, transparent 50%),
+        radial-gradient(circle at 82% 82%, rgba(244, 114, 182, 0.26) 0%, transparent 52%),
+        linear-gradient(160deg, #0a1b30 0%, #0b0c1e 55%, #1a0c26 100%);
+    }
+    .theme-finale {
+      background:
+        radial-gradient(circle at 50% 18%, rgba(236, 72, 153, 0.38) 0%, transparent 54%),
+        radial-gradient(circle at 20% 84%, rgba(168, 85, 247, 0.30) 0%, transparent 52%),
+        radial-gradient(circle at 82% 78%, rgba(245, 158, 11, 0.24) 0%, transparent 50%),
+        linear-gradient(165deg, #200926 0%, #0a0514 55%, #1d091d 100%);
+    }
+
+    /* =========================================================================
+       TİPOGRAFİ & ORTAK BİLEŞENLER
+    ========================================================================= */
+    .title-xl {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: clamp(2.25rem, 9.5vw, 3.35rem);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+    }
+
+    .title-lg {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(1.7rem, 7vw, 2.35rem);
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+    }
+
+    .title-md {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(1.35rem, 5.5vw, 1.8rem);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      font-size: clamp(0.92rem, 3.6vw, 1.04rem);
+      color: var(--text-muted);
+      line-height: 1.48;
+      margin-top: 8px;
+    }
+
+    .grad-text {
+      background: linear-gradient(125deg, #fbcfe8 0%, #f472b6 36%, #c084fc 72%, #fde68a 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* =========================================================================
+       GİRİŞ ANİMASYONLARI (SLAYT AKTİF OLUNCA OYNAR, ÇIKINCA SIFIRLANIR)
+    ========================================================================= */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px) scale(0.97);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-24px);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-pop {
+      opacity: 0;
+      transform: scale(0.84) translateY(16px);
+      transition: opacity 0.6s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .slide.is-active .reveal,
+    .slide.is-active .reveal-left,
+    .slide.is-active .reveal-pop {
+      opacity: 1;
+      transform: none;
+    }
+
+    .d1 { transition-delay: 0.08s; }
+    .d2 { transition-delay: 0.18s; }
+    .d3 { transition-delay: 0.28s; }
+    .d4 { transition-delay: 0.38s; }
+    .d5 { transition-delay: 0.48s; }
+    .d6 { transition-delay: 0.58s; }
+
+    /* =========================================================================
+       BÜYÜTÜLMÜŞ, AÇIKLAMASIZ 3D PARLAMALI FOTOĞRAF ÇERÇEVELERİ
+    ========================================================================= */
+    .photo-lg {
+      width: 100%;
+      max-width: 340px;
+      height: clamp(235px, 43dvh, 360px);
+      margin-top: 16px;
+      perspective: 1000px;
+    }
+
+    .photo-md {
+      width: 100%;
+      max-width: 325px;
+      height: clamp(205px, 36dvh, 310px);
+      margin-top: 14px;
+      perspective: 1000px;
+    }
+
+    .photo-frame {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 24px;
+      overflow: hidden;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.03));
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.48);
+      opacity: 0;
+      transform: perspective(900px) rotateX(14deg) translateY(30px) scale(0.92);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.14s,
+                  transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.14s;
+    }
+
+    .slide.is-active .photo-frame {
+      opacity: 1;
+      transform: perspective(900px) rotateX(0deg) translateY(0) scale(1);
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transform: scale(1.07);
+      transition: transform 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.22s;
+    }
+
+    .slide.is-active .photo-frame img {
+      transform: scale(1);
+    }
+
+    /* Çapraz Parlak Işık Geçişi (Sheen) */
+    .photo-frame::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        115deg,
+        transparent 18%,
+        rgba(255, 255, 255, 0.38) 48%,
+        transparent 76%
+      );
+      transform: translateX(-140%) skewX(-18deg);
+      pointer-events: none;
+    }
+
+    .slide.is-active .photo-frame::after {
+      animation: photoSheen 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.42s forwards;
+    }
+
+    @keyframes photoSheen {
+      0% { transform: translateX(-140%) skewX(-18deg); }
+      100% { transform: translateX(160%) skewX(-18deg); }
+    }
+
+    /* Fotoğraf yolu boşsa şık yer tutucu */
+    .photo-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 18px;
+      background:
+        radial-gradient(circle at 28% 24%, rgba(236, 72, 153, 0.24) 0%, transparent 55%),
+        radial-gradient(circle at 76% 78%, rgba(168, 85, 247, 0.24) 0%, transparent 55%),
+        linear-gradient(145deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .photo-placeholder-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .photo-placeholder span {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: rgba(255, 255, 255, 0.65);
+    }
+
+    /* =========================================================================
+       AŞAĞI KAYDIRMA OKU & HAZIRLIK İKONLARI
+    ========================================================================= */
+    .scroll-cue {
+      margin-top: 20px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      animation: bounceCue 2s infinite ease-in-out;
+    }
+    @keyframes bounceCue {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(7px); }
+    }
+
+    .prep-icon-box {
+      width: 82px;
+      height: 82px;
+      border-radius: 26px;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.34);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+      animation: floatGentle 3.2s ease-in-out infinite;
+    }
+
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    /* Yazıyor noktaları (WhatsApp Hazırlık) */
+    .typing-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.18);
+      border: 1px solid rgba(16, 185, 129, 0.36);
+      margin-top: 14px;
+    }
+    .typing-dots span {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #6ee7b7;
+      animation: typingBounce 1.2s infinite ease-in-out;
+    }
+    .typing-dots span:nth-child(2) { animation-delay: 0.18s; }
+    .typing-dots span:nth-child(3) { animation-delay: 0.36s; }
+    @keyframes typingBounce {
+      0%, 80%, 100% { transform: translateY(0); opacity: 0.45; }
+      40% { transform: translateY(-5px); opacity: 1; }
+    }
+
+    /* =========================================================================
+       SLAYT 3: 19 EYLÜL 2024 PARÇALI 3D TARİH & CANLI SAYAÇ
+    ========================================================================= */
+    .date-stage {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      perspective: 800px;
+    }
+
+    .date-part {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: clamp(2.15rem, 9.2vw, 3.2rem);
+      line-height: 1.05;
+      background: linear-gradient(90deg, #fbcfe8 0%, #f472b6 30%, #fde68a 52%, #c084fc 78%, #fbcfe8 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      opacity: 0;
+      transform: rotateX(58deg) translateY(24px) scale(0.86);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .slide.is-active .date-part {
+      opacity: 1;
+      transform: rotateX(0deg) translateY(0) scale(1);
+      animation: shimmerFlow 4s linear infinite;
+    }
+    .slide.is-active .date-part.p1 { transition-delay: 0.08s; }
+    .slide.is-active .date-part.p2 { transition-delay: 0.22s; }
+    .slide.is-active .date-part.p3 { transition-delay: 0.36s; }
+
+    @keyframes shimmerFlow {
+      0% { background-position: 0% center; }
+      100% { background-position: 220% center; }
+    }
+
+    .date-underline {
+      width: 0;
+      height: 3px;
+      border-radius: 999px;
+      margin: 10px auto 0;
+      background: linear-gradient(90deg, #ec4899, #fde68a, #a855f7);
+      box-shadow: 0 0 18px rgba(236, 72, 153, 0.75);
+      transition: width 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.45s;
+    }
+    .slide.is-active .date-underline {
+      width: 175px;
+    }
+
+    .counter-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      width: 100%;
+      margin-top: 14px;
+    }
+
+    .counter-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 16px;
+      padding: 10px 4px;
+    }
+
+    .counter-val {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: clamp(1.2rem, 5vw, 1.55rem);
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+      display: block;
+    }
+
+    .counter-val.sec-pulse {
+      animation: secTick 0.35s ease;
+    }
+    @keyframes secTick {
+      0% { transform: scale(1); color: #fbcfe8; }
+      50% { transform: scale(1.14); color: #fde68a; }
+      100% { transform: scale(1); color: #ffffff; }
+    }
+
+    .counter-lbl {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.68);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-top: 2px;
+      display: block;
+    }
+
+    /* =========================================================================
+       SPOTLIGHT ROZETLERİ (#3, #2, #1) & WHATSAPP KARTLARI
+    ========================================================================= */
+    .spot-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.02em;
+      margin-bottom: 10px;
+    }
+    .spot-3 {
+      background: rgba(251, 146, 60, 0.18);
+      border: 1px solid rgba(251, 146, 60, 0.42);
+      color: #fed7aa;
+    }
+    .spot-2 {
+      background: rgba(148, 163, 184, 0.22);
+      border: 1px solid rgba(226, 232, 240, 0.42);
+      color: #f1f5f9;
+    }
+    .spot-1 {
+      background: linear-gradient(135deg, rgba(250, 204, 21, 0.26), rgba(236, 72, 153, 0.26));
+      border: 1px solid rgba(253, 224, 71, 0.52);
+      color: #fef08a;
+    }
+
+    .wa-spot-card {
+      width: 100%;
+      padding: 24px 20px;
+      border-radius: 26px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.34);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.38);
+      margin-top: 6px;
+    }
+
+    .wa-bubble-quote {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(1.5rem, 6.8vw, 2.2rem);
+      color: #ecfdf5;
+      line-height: 1.2;
+    }
+
+    .wa-big-count {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: clamp(2.2rem, 10vw, 3.2rem);
+      margin-top: 14px;
+      background: linear-gradient(120deg, #6ee7b7, #34d399, #22d3ee);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .wa-count-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: rgba(209, 250, 229, 0.78);
+      margin-top: 2px;
+    }
+
+    /* =========================================================================
+       İLK 5 LİSTELER (WHATSAPP, ŞARKILAR, MEKANLAR)
+    ========================================================================= */
+    .rank-list {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 14px;
+    }
+
+    .wa-item {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      text-align: left;
+    }
+
+    .wa-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .wa-item-msg {
+      font-weight: 700;
+      font-size: 13.5px;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .wa-item-num {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 13px;
+      color: #6ee7b7;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .wa-bar-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.10);
+      overflow: hidden;
+    }
+
+    .wa-bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #10b981, #22d3ee);
+      transition: width 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+    }
+
+    .media-row {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.075);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+      color: #ffffff;
+      font-family: var(--font-body);
+    }
+
+    button.media-row {
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.14s ease;
+    }
+    button.media-row:active {
+      transform: scale(0.98);
+    }
+    button.media-row.is-active-track {
+      background: rgba(168, 85, 247, 0.24);
+      border-color: rgba(244, 114, 182, 0.55);
+      box-shadow: 0 8px 22px rgba(168, 85, 247, 0.22);
+    }
+
+    .media-row-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .rank-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .rank-violet {
+      background: rgba(168, 85, 247, 0.24);
+      border: 1px solid rgba(216, 180, 254, 0.35);
+      color: #e9d5ff;
+    }
+    .rank-cyan {
+      background: rgba(6, 182, 212, 0.22);
+      border: 1px solid rgba(103, 232, 249, 0.35);
+      color: #cffafe;
+    }
+
+    .media-title {
+      font-weight: 700;
+      font-size: 13.5px;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .media-sub {
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.66);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 1px;
+    }
+
+    .spot-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(1.3rem, 5.6vw, 1.75rem);
+      margin-top: 14px;
+      line-height: 1.15;
+    }
+
+    .spot-sub {
+      font-size: clamp(0.88rem, 3.5vw, 1rem);
+      color: rgba(255, 255, 255, 0.74);
+      margin-top: 4px;
+      font-weight: 500;
+    }
+
+    /* =========================================================================
+       ŞARKI EKOLAYZERİ, SES PİLİ & TOAST BİLDİRİMİ
+    ========================================================================= */
+    .song-hint {
+      font-size: 12px;
+      color: rgba(233, 213, 255, 0.80);
+      margin-top: 4px;
+      font-weight: 500;
+    }
+
+    .song-row-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .song-play-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(168, 85, 247, 0.25);
+      border: 1px solid rgba(216, 180, 254, 0.42);
+      color: #f3e8ff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+    }
+
+    button.media-row.is-active-track .song-play-badge {
+      background: linear-gradient(135deg, #ec4899, #a855f7);
+      border-color: rgba(255, 255, 255, 0.5);
+      color: #ffffff;
+    }
+
+    .mini-eq {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2.5px;
+      height: 14px;
+    }
+    .mini-eq span {
+      width: 3px;
+      border-radius: 999px;
+      background: linear-gradient(to top, #ec4899, #fde68a);
+      animation: eqDance 0.85s ease-in-out infinite;
+    }
+    .mini-eq span:nth-child(1) { height: 55%; animation-delay: 0s; }
+    .mini-eq span:nth-child(2) { height: 100%; animation-delay: 0.2s; }
+    .mini-eq span:nth-child(3) { height: 70%; animation-delay: 0.4s; }
+
+    @keyframes eqDance {
+      0%, 100% { transform: scaleY(0.35); }
+      50% { transform: scaleY(1); }
+    }
+
+    .audio-pill {
+      margin-top: 12px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(216, 180, 254, 0.36);
+      background: rgba(168, 85, 247, 0.20);
+      color: #f5d0fe;
+      font-family: var(--font-body);
+      font-size: 12.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+    .audio-pill:active { transform: scale(0.96); }
+
+    .audio-toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(20, 11, 36, 0.94);
+      border: 1px solid rgba(244, 114, 182, 0.48);
+      color: #fdf2f8;
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.48);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 60;
+      white-space: nowrap;
+    }
+    .audio-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* =========================================================================
+       SLAYT 20: ANILAR GALERİSİ (2x2 - AÇIKLAMALI TEK FOTOĞRAF BÖLÜMÜ)
+    ========================================================================= */
+    .memories-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .memory-card-wrap {
+      height: clamp(152px, 28dvh, 212px);
+      perspective: 900px;
+    }
+
+    .memory-card-wrap .photo-frame {
+      border-radius: 18px;
+    }
+
+    .memory-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 22px 10px 9px;
+      background: linear-gradient(to top, rgba(7, 5, 16, 0.92) 0%, rgba(7, 5, 16, 0.55) 65%, transparent 100%);
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 600;
+      text-align: left;
+      line-height: 1.25;
+      z-index: 2;
+    }
+
+    /* =========================================================================
+       SLAYT 22: PENGÜ BÖLÜMÜ
+    ========================================================================= */
+    .pengu-svg-box {
+      width: 78px;
+      height: 78px;
+      margin-bottom: 6px;
+      animation: penguWaddle 2.8s ease-in-out infinite;
+    }
+    @keyframes penguWaddle {
+      0%, 100% { transform: rotate(-4deg) translateY(0); }
+      50% { transform: rotate(4deg) translateY(-5px); }
+    }
+
+    .pengu-bio {
+      font-size: 13px;
+      color: rgba(224, 242, 254, 0.86);
+      line-height: 1.48;
+      margin-top: 6px;
+      max-width: 340px;
+    }
+
+    /* =========================================================================
+       SLAYT 23: FİNAL & BUTONLAR
+    ========================================================================= */
+    .finale-note-box {
+      width: 100%;
+      margin-top: 12px;
+      padding: 12px 15px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 13px;
+      line-height: 1.48;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .finale-sign {
+      margin-top: 6px;
+      font-family: var(--font-display);
+      font-weight: 800;
+      color: #f9a8d4;
+      font-size: 13px;
+    }
+
+    .finale-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      max-width: 260px;
+      margin-top: 14px;
+    }
+
+    .btn-primary-finale {
+      width: 100%;
+      padding: 12px 22px;
+      border-radius: 999px;
+      border: none;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 14px;
+      color: #ffffff;
+      background: linear-gradient(135deg, #ec4899, #e11d48, #f59e0b);
+      box-shadow: 0 12px 28px rgba(236, 72, 153, 0.40);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.16s ease;
+    }
+    .btn-primary-finale:active { transform: scale(0.95); }
+
+    .btn-secondary-finale {
+      width: 100%;
+      padding: 11px 22px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.08);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 13.5px;
+      color: #f8fafc;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.16s ease, background-color 0.2s ease;
+    }
+    .btn-secondary-finale:active { transform: scale(0.95); }
+
+    /* =========================================================================
+       KISA MOBİL EKRANLAR (max-height: 740px) İÇİN KOMPAKT SIĞDIRMA
+    ========================================================================= */
+    @media (max-height: 740px) {
+      .slide { padding: 14px 16px; }
+      .photo-lg { height: clamp(195px, 36dvh, 300px); margin-top: 12px; }
+      .photo-md { height: clamp(175px, 31dvh, 255px); margin-top: 10px; }
+      .rank-list { gap: 7px; margin-top: 10px; }
+      .wa-item, .media-row { padding: 8px 11px; }
+      .memory-card-wrap { height: clamp(132px, 25dvh, 185px); }
+      .pengu-svg-box { width: 64px; height: 64px; }
+      .finale-note-box { padding: 10px 13px; margin-top: 10px; }
+      .finale-actions { margin-top: 10px; gap: 8px; }
+      .btn-primary-finale, .btn-secondary-finale { padding: 10px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Arka Plan Hafif Parçacık Canvas -->
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+
+  <!-- Final Hafif Kalp Canvas -->
+  <canvas id="hearts-canvas" aria-hidden="true"></canvas>
+
+  <!-- Şarkı Ses Bildirimi (Toast) -->
+  <div id="audio-toast" class="audio-toast" role="status" aria-live="polite"></div>
+
+  <!-- =========================================================================
+       23 TAM EKRAN REELS SLAYTI
+  ========================================================================= -->
+  <main class="reels-container" id="reels">
+
+    <!-- SLAYT 1: HERO (Anında Görünür - is-active ile başlar) -->
+    <section class="slide theme-hero is-active" data-index="0">
+      <div class="slide-inner">
+        <h1 class="title-xl grad-text reveal">İnci &amp; Mert</h1>
+        <p class="subtitle reveal d1" style="font-weight:700; color:#f5d0fe; letter-spacing:0.06em;">2024 – 2026 WRAPPED</p>
+        <div class="photo-lg" id="slot-hero-photo"></div>
+        <button type="button" class="scroll-cue reveal d3" data-next="1" aria-label="Aşağı kaydır">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- SLAYT 2: HAZIRLIK - TARİH -->
+    <section class="slide theme-prep-rose" data-index="1">
+      <div class="slide-inner">
+        <div class="prep-icon-box reveal-pop">
+          <svg width="36" height="36" fill="none" stroke="#fda4af" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+        </div>
+        <h2 class="title-lg reveal d1">Her şeyin başladığı o güne gidelim...</h2>
+        <button type="button" class="scroll-cue reveal d2" data-next="2" aria-label="Sonraki slayt">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- SLAYT 3: TARİH - 19 EYLÜL 2024 -->
+    <section class="slide theme-date" data-index="2" data-trigger="date">
+      <div class="slide-inner">
+        <div class="date-stage">
+          <span class="date-part p1">19</span>
+          <span class="date-part p2">Eylül</span>
+          <span class="date-part p3">2024</span>
+        </div>
+        <div class="date-underline"></div>
+
+        <div class="counter-grid reveal d2">
+          <div class="counter-card">
+            <span class="counter-val" id="cnt-days">0</span>
+            <span class="counter-lbl">Gün</span>
+          </div>
+          <div class="counter-card">
+            <span class="counter-val" id="cnt-hours">00</span>
+            <span class="counter-lbl">Saat</span>
+          </div>
+          <div class="counter-card">
+            <span class="counter-val" id="cnt-mins">00</span>
+            <span class="counter-lbl">Dakika</span>
+          </div>
+          <div class="counter-card">
+            <span class="counter-val" id="cnt-secs">00</span>
+            <span class="counter-lbl">Saniye</span>
+          </div>
+        </div>
+
+        <div class="photo-md" id="slot-date-photo"></div>
+      </div>
+    </section>
+
+    <!-- SLAYT 4: HAZIRLIK - WHATSAPP -->
+    <section class="slide theme-prep-wa" data-index="3">
+      <div class="slide-inner">
+        <div class="prep-icon-box reveal-pop">
+          <svg width="36" height="36" fill="none" stroke="#6ee7b7" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+          </svg>
+        </div>
+        <h2 class="title-lg reveal d1">Telefonlarımız hiç susmadı...</h2>
+        <div class="typing-dots reveal d2" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+        <button type="button" class="scroll-cue reveal d3" data-next="4" aria-label="Sonraki slayt">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- SLAYT 5: WHATSAPP #3 -->
+    <section class="slide theme-wa" data-index="4" data-trigger="wa-spot-2">
+      <div class="slide-inner">
+        <div class="spot-badge spot-3 reveal-pop">#3 • En Çok Yazdığımız Mesaj</div>
+        <div class="wa-spot-card reveal d1">
+          <div class="wa-bubble-quote" id="wa-spot-text-2"></div>
+          <div class="wa-big-count" id="wa-spot-count-2">0</div>
+          <div class="wa-count-label">kez gönderildi</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLAYT 6: WHATSAPP #2 -->
+    <section class="slide theme-wa" data-index="5" data-trigger="wa-spot-1">
+      <div class="slide-inner">
+        <div class="spot-badge spot-2 reveal-pop">#2 • En Çok Yazdığımız Mesaj</div>
+        <div class="wa-spot-card reveal d1">
+          <div class="wa-bubble-quote" id="wa-spot-text-1"></div>
+          <div class="wa-big-count" id="wa-spot-count-1">0</div>
+          <div class="wa-count-label">kez gönderildi</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLAYT 7: WHATSAPP #1 -->
+    <section class="slide theme-wa" data-index="6" data-trigger="wa-spot-0">
+      <div class="slide-inner">
+        <div class="spot-badge spot-1 reveal-pop">👑 #1 • Zirvedeki Mesajımız</div>
+        <div class="wa-spot-card reveal d1">
+          <div class="wa-bubble-quote" id="wa-spot-text-0"></div>
+          <div class="wa-big-count" id="wa-spot-count-0">0</div>
+          <div class="wa-count-label">kez gönderildi</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLAYT 8: WHATSAPP İLK 5 -->
+    <section class="slide theme-wa" data-index="7" data-trigger="wa-top5">
+      <div class="slide-inner">
+        <h2 class="title-md reveal">En Çok Mesajlaştıklarımız</h2>
+        <div class="rank-list" id="wa-list"></div>
+      </div>
+    </section>
+
+    <!-- SLAYT 9: HAZIRLIK - ŞARKILAR -->
+    <section class="slide theme-prep-songs" data-index="8">
+      <div class="slide-inner">
+        <div class="prep-icon-box reveal-pop">
+          <svg width="36" height="36" fill="none" stroke="#d8b4fe" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z" />
+          </svg>
+        </div>
+        <h2 class="title-lg reveal d1">Bizim hikayemizin de bir müziği vardı...</h2>
+        <button type="button" class="scroll-cue reveal d2" data-next="9" aria-label="Sonraki slayt">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- SLAYT 10: ŞARKI #3 -->
+    <section class="slide theme-songs" data-index="9" data-audio-song="2">
+      <div class="slide-inner">
+        <div class="spot-badge spot-3 reveal-pop">#3 • En Çok Dinlediğimiz</div>
+        <div class="photo-md" id="slot-song-photo-2"></div>
+        <h3 class="spot-title reveal d2" id="song-spot-title-2"></h3>
+        <p class="spot-sub reveal d3" id="song-spot-artist-2"></p>
+        <button type="button" class="audio-pill reveal d4" data-toggle-song="2">
+          <span class="mini-eq" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span class="audio-pill-label">Şarkıyı Çal / Duraklat</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- SLAYT 11: ŞARKI #2 -->
+    <section class="slide theme-songs" data-index="10" data-audio-song="1">
+      <div class="slide-inner">
+        <div class="spot-badge spot-2 reveal-pop">#2 • En Çok Dinlediğimiz</div>
+        <div class="photo-md" id="slot-song-photo-1"></div>
+        <h3 class="spot-title reveal d2" id="song-spot-title-1"></h3>
+        <p class="spot-sub reveal d3" id="song-spot-artist-1"></p>
+        <button type="button" class="audio-pill reveal d4" data-toggle-song="1">
+          <span class="mini-eq" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span class="audio-pill-label">Şarkıyı Çal / Duraklat</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- SLAYT 12: ŞARKI #1 -->
+    <section class="slide theme-songs" data-index="11" data-audio-song="0">
+      <div class="slide-inner">
+        <div class="spot-badge spot-1 reveal-pop">👑 #1 • Bizim Şarkımız</div>
+        <div class="photo-md" id="slot-song-photo-0"></div>
+        <h3 class="spot-title reveal d2" id="song-spot-title-0"></h3>
+        <p class="spot-sub reveal d3" id="song-spot-artist-0"></p>
+        <button type="button" class="audio-pill reveal d4" data-toggle-song="0">
+          <span class="mini-eq" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span class="audio-pill-label">Şarkıyı Çal / Duraklat</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- SLAYT 13: ŞARKILAR İLK 5 (TIKLAYINCA ÇALAR) -->
+    <section class="slide theme-songs" data-index="12" data-audio-top5="true">
+      <div class="slide-inner">
+        <h2 class="title-md reveal">En Çok Dinlediklerimiz</h2>
+        <p class="song-hint reveal d1">Dinlemek için bir şarkıya dokun</p>
+        <div class="rank-list" id="songs-list"></div>
+      </div>
+    </section>
+
+    <!-- SLAYT 14: HAZIRLIK - MEKANLAR -->
+    <section class="slide theme-prep-places" data-index="13">
+      <div class="slide-inner">
+        <div class="prep-icon-box reveal-pop">
+          <svg width="36" height="36" fill="none" stroke="#67e8f9" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+        </div>
+        <h2 class="title-lg reveal d1">El ele adımladığımız favori duraklarımız...</h2>
+        <button type="button" class="scroll-cue reveal d2" data-next="14" aria-label="Sonraki slayt">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- SLAYT 15: MEKAN #3 (ZİYARET SAYISI YOK) -->
+    <section class="slide theme-places" data-index="14">
+      <div class="slide-inner">
+        <div class="spot-badge spot-3 reveal-pop">#3 • Favori Mekanımız</div>
+        <div class="photo-md" id="slot-place-photo-2"></div>
+        <h3 class="spot-title reveal d2" id="place-spot-name-2"></h3>
+        <p class="spot-sub reveal d3" id="place-spot-memory-2"></p>
+      </div>
+    </section>
+
+    <!-- SLAYT 16: MEKAN #2 (ZİYARET SAYISI YOK) -->
+    <section class="slide theme-places" data-index="15">
+      <div class="slide-inner">
+        <div class="spot-badge spot-2 reveal-pop">#2 • Favori Mekanımız</div>
+        <div class="photo-md" id="slot-place-photo-1"></div>
+        <h3 class="spot-title reveal d2" id="place-spot-name-1"></h3>
+        <p class="spot-sub reveal d3" id="place-spot-memory-1"></p>
+      </div>
+    </section>
+
+    <!-- SLAYT 17: MEKAN #1 (ZİYARET SAYISI YOK) -->
+    <section class="slide theme-places" data-index="16">
+      <div class="slide-inner">
+        <div class="spot-badge spot-1 reveal-pop">👑 #1 • En Sevdiğimiz Yer</div>
+        <div class="photo-md" id="slot-place-photo-0"></div>
+        <h3 class="spot-title reveal d2" id="place-spot-name-0"></h3>
+        <p class="spot-sub reveal d3" id="place-spot-memory-0"></p>
+      </div>
+    </section>
+
+    <!-- SLAYT 18: MEKANLAR İLK 5 (ZİYARET SAYISI YOK) -->
+    <section class="slide theme-places" data-index="17">
+      <div class="slide-inner">
+        <h2 class="title-md reveal">En Çok Gittiğimiz Mekanlar</h2>
+        <div class="rank-list" id="places-list"></div>
+      </div>
+    </section>
+
+    <!-- SLAYT 19: HAZIRLIK - ANILAR -->
+    <section class="slide theme-prep-memories" data-index="18">
+      <div class="slide-inner">
+        <div class="prep-icon-box reveal-pop">
+          <svg width="36" height="36" fill="none" stroke="#fcd34d" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+        </div>
+        <h2 class="title-lg reveal d1">Karelere sığmayan en güzel anılarımız...</h2>
+        <button type="button" class="scroll-cue reveal d2" data-next="19" aria-label="Sonraki slayt">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- SLAYT 20: ANILAR GALERİSİ (2x2 - AÇIKLAMALI TEK FOTOĞRAF BÖLÜMÜ) -->
+    <section class="slide theme-memories" data-index="19">
+      <div class="slide-inner">
+        <h2 class="title-md reveal">Anılarımız</h2>
+        <div class="memories-grid" id="memories-grid"></div>
+      </div>
+    </section>
+
+    <!-- SLAYT 21: HAZIRLIK - PENGÜ -->
+    <section class="slide theme-prep-pengu" data-index="20">
+      <div class="slide-inner">
+        <div class="prep-icon-box reveal-pop">
+          <svg width="36" height="36" fill="none" stroke="#7dd3fc" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+          </svg>
+        </div>
+        <h2 class="title-lg reveal d1">Finalden önce çok özel biri var...</h2>
+        <button type="button" class="scroll-cue reveal d2" data-next="21" aria-label="Sonraki slayt">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- SLAYT 22: PENGÜ -->
+    <section class="slide theme-pengu" data-index="21">
+      <div class="slide-inner">
+        <!-- Sevimli Inline SVG Penguen İllüstrasyonu -->
+        <div class="pengu-svg-box reveal-pop" aria-hidden="true">
+          <svg viewBox="0 0 120 120" width="100%" height="100%">
+            <ellipse cx="60" cy="68" rx="34" ry="40" fill="#1e293b" />
+            <ellipse cx="60" cy="74" rx="22" ry="30" fill="#f8fafc" />
+            <ellipse cx="26" cy="70" rx="9" ry="20" transform="rotate(16 26 70)" fill="#1e293b" />
+            <ellipse cx="94" cy="70" rx="9" ry="20" transform="rotate(-16 94 70)" fill="#1e293b" />
+            <circle cx="48" cy="48" r="4.5" fill="#0f172a" />
+            <circle cx="72" cy="48" r="4.5" fill="#0f172a" />
+            <circle cx="49.5" cy="46.5" r="1.5" fill="#ffffff" />
+            <circle cx="73.5" cy="46.5" r="1.5" fill="#ffffff" />
+            <ellipse cx="41" cy="54" rx="4.5" ry="2.6" fill="#f472b6" opacity="0.65" />
+            <ellipse cx="79" cy="54" rx="4.5" ry="2.6" fill="#f472b6" opacity="0.65" />
+            <polygon points="54,53 66,53 60,61" fill="#fb923c" />
+            <ellipse cx="47" cy="107" rx="9" ry="4.5" fill="#fb923c" />
+            <ellipse cx="73" cy="107" rx="9" ry="4.5" fill="#fb923c" />
+            <path d="M56 76 C56 73 60 73 60 76 C60 73 64 73 64 76 C64 80 60 83 60 83 C60 83 56 80 56 76 Z" fill="#ec4899" />
+          </svg>
+        </div>
+        <h2 class="title-md reveal d1" id="pengu-name">Pengü</h2>
+        <p class="pengu-bio reveal d2" id="pengu-bio"></p>
+        <div class="photo-md" id="slot-pengu-photo"></div>
+      </div>
+    </section>
+
+    <!-- SLAYT 23: FİNAL -->
+    <section class="slide theme-finale" data-index="22" data-trigger="finale">
+      <div class="slide-inner">
+        <h2 class="title-lg grad-text reveal">İnci &amp; Mert • Sonsuza Dek</h2>
+        <div class="photo-md" id="slot-finale-photo"></div>
+        <div class="finale-note-box reveal d2">
+          <p id="finale-note-text"></p>
+          <div class="finale-sign">— Seni çok seven Mert ❤️</div>
+        </div>
+        <div class="finale-actions reveal d3">
+          <button type="button" class="btn-primary-finale" id="btn-back-top">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+            </svg>
+            <span>Başa Dön</span>
+          </button>
+          <a href="https://example.com" class="btn-secondary-finale" id="mainMenuBtn">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5.5v-6.5h-5V21H4a1 1 0 01-1-1v-9.5z" />
+            </svg>
+            <span>Ana Menü</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /* =========================================================================
+       İNCİ & MERT • MERKEZİ VERİ, FOTOĞRAF VE ŞARKI AYARLARI (WRAPPED_DATA)
+       -------------------------------------------------------------------------
+       Tüm fotoğrafları, şarkı dosyalarını, mesajları ve yazıları SADECE buradan
+       düzenleyebilirsin. Sayfada dışarıdan yükleme veya düzenleme butonu yoktur.
+       - image: "./fotolar/ornek.jpg" veya "https://..." (Boş "" ise şık çerçeve görünür)
+       - audio: "./sarkilar/sarki1.mp3" (startTime ile istediğin saniyeden başlatabilirsin)
+    ========================================================================= */
+    const WRAPPED_DATA = {
+      // Sevgili olma tarihiniz: 19 Eylül 2024 saat 19:00 (Ekranda saat yazmaz, sayaç buna göre hesaplanır)
+      anniversaryISO: "2024-09-19T19:00:00+03:00",
+
+      // Finaldeki "Ana Menü" butonuna basınca gidilecek web sitesi linkini buraya yaz
+      mainMenuUrl: "https://example.com",
+
+      // Slayt 1: Giriş Fotoğrafı (Açıklamasız, büyük)
+      heroPhoto: "../images/foto6.jpg",
+
+      // Slayt 3: 19 Eylül 2024 Fotoğrafı (Açıklamasız, büyük)
+      datePhoto: "../images/foto4.jpg",
+
+      // Slayt 5, 6, 7 (#3 -> #2 -> #1) ve Slayt 8 (İlk 5): En Çok Gönderilen WhatsApp Mesajları
+      whatsapp: [
+        { text: "Aşkım", count: 1008 },
+        { text: "Günaydın", count: 836 },
+        { text: "Seni Seviyorum", count: 773 },
+        { text: "İyi geceler", count: 586 },
+        { text: "Arimi", count: 549 }
+      ],
+
+      // Slayt 10, 11, 12 (#3 -> #2 -> #1) ve Slayt 13 (İlk 5): En Çok Dinlediğimiz Şarkılar
+      songs: {
+        // Slayt 13 (İlk 5 özet ekranı) açıldığında otomatik çalacak şarkı (isteğe bağlı)
+        top5Audio: "",
+        top5StartTime: 0,
+
+        // İlk 5 şarkı (Her biri kendi slaytında ve İlk 5 listesinde tıklandığında kendi audio dosyasını çalar)
+        list: [
+          { title: "Sevince", artist: "Erkin Koray", image: "../images/sevince.jpeg", audio: "../music/sevince.mp3", startTime: 37 },
+          { title: "Fırtınam", artist: "Hayko Cepkin", image: "../images/firtinam.jpeg", audio: "../music/firtinam.mp3", startTime: 90 },
+          { title: "Fikrimin İnce Gülü", artist: "Dedublüman", image: "../images/fikrimin.jpeg", audio: "../music/fikrimin.mp3", startTime: 45 },
+          { title: "Talıyla Balla", artist: "Yalın", image: "../images/tatliylaballa.jpeg", audio: "../music/yalin.mp3", startTime: 62 },
+          { title: "Aynalı Kemer", artist: "Barış Manço", image: "../images/aynalikemer.jpeg", audio: "../music/aynali.mp3", startTime: 35 }
+        ]
+      },
+
+      // Slayt 15, 16, 17 (#3 -> #2 -> #1) ve Slayt 18 (İlk 5): En Çok Gittiğimiz Mekanlar (Ziyaret sayısı yok)
+      places: [
+        { name: "Masal Park", memory: "İncinin evine yakın bir yer...", image: "../images/masal.jpg" },
+        { name: "Primemall", memory: "Harika bir AVM", image: "../images/primemall.jpeg" },
+        { name: "Yol Park", memory: "Mert'in evine yakın bir yer...", image: "../images/yolpark.jpg" },
+        { name: "Sankopark", memory: "Primemallin alternatifi...", image: "../images/sanko.jpg" },
+        { name: "Festival Park", memory: "İlk adımların atıldığı yer...", image: "../images/festival.jpg" }
+      ],
+
+      // Slayt 20: Anılar Galerisi (Açıklaması KALAN tek fotoğraf bölümü - 4 fotoğraf)
+      memories: [
+        { image: "../images/fenerbahce.jpg", caption: "Fenerbahçe and love ❤️" },
+        { image: "../images/foto3.jpg", caption: "1. yılımız!" },
+        { image: "../images/foto5.jpg", caption: "İnci'nin doğum günü!" },
+        { image: "../images/kar.jpg", caption: "Kardan Adam!" }
+      ],
+
+      // Slayt 22: Peluş Oyuncağınız Pengü (Açıklamasız büyük fotoğraf)
+      pengu: {
+        name: "Pengü 🐧",
+        bio: "İlişkimizin en tatlı üçüncü üyesi! Her anımıza eşlik eden, evimizin en sevimli peluş kahramanı.",
+        image: "../images/pengu.jpg"
+      },
+
+      // Slayt 23: Final Fotoğrafı & Kapanış Notu
+      finalePhoto: "../images/final.jpg",
+      finaleNote:
+        "19 Eylül 2024'ten bugüne her günümü güzelleştirdiğin için teşekkür ederim İnci. 2024–2026 sadece başlangıç, nice güzel yıllarımıza..."
+    };
+
+    /* =========================================================================
+       FOTOĞRAF ÇERÇEVESİ OLUŞTURUCU
+    ========================================================================= */
+    function buildPhotoFrame(imageUrl, captionText) {
+      const hasImg = Boolean(imageUrl && imageUrl.trim() !== "");
+      const captionHTML = captionText
+        ? `<div class="memory-caption">${captionText}</div>`
+        : "";
+
+      if (hasImg) {
+        return `
+          <div class="photo-frame">
+            <img src="${imageUrl}" alt="İnci & Mert" loading="lazy"
+                 onerror="this.parentElement.innerHTML = buildPlaceholderInner() + '${captionText ? `<div class=\\'memory-caption\\'>${captionText.replace(/'/g, "\\'")}</div>` : ""}'" />
+            ${captionHTML}
+          </div>
+        `;
+      }
+      return `
+        <div class="photo-frame">
+          ${buildPlaceholderInner()}
+          ${captionHTML}
+        </div>
+      `;
+    }
+
+    function buildPlaceholderInner() {
+      return `
+        <div class="photo-placeholder">
+          <div class="photo-placeholder-icon">
+            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <span>Koddan fotoğraf ekle</span>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       İÇERİKLERİ DOM'A YERLEŞTİRME
+    ========================================================================= */
+    function renderAllContent() {
+      // Hero, Tarih, Pengü, Final Fotoğrafları (Açıklamasız)
+      document.getElementById("slot-hero-photo").innerHTML = buildPhotoFrame(WRAPPED_DATA.heroPhoto, null);
+      document.getElementById("slot-date-photo").innerHTML = buildPhotoFrame(WRAPPED_DATA.datePhoto, null);
+      document.getElementById("slot-pengu-photo").innerHTML = buildPhotoFrame(WRAPPED_DATA.pengu.image, null);
+      document.getElementById("slot-finale-photo").innerHTML = buildPhotoFrame(WRAPPED_DATA.finalePhoto, null);
+
+      // WhatsApp #3, #2, #1 Spotlight
+      [2, 1, 0].forEach((idx) => {
+        const item = WRAPPED_DATA.whatsapp[idx];
+        if (!item) return;
+        const tEl = document.getElementById(`wa-spot-text-${idx}`);
+        const cEl = document.getElementById(`wa-spot-count-${idx}`);
+        if (tEl) tEl.textContent = `“${item.text}”`;
+        if (cEl) cEl.textContent = "0";
+      });
+
+      // WhatsApp İlk 5 Liste
+      const maxWa = Math.max(...WRAPPED_DATA.whatsapp.map((w) => w.count), 1);
+      const waListEl = document.getElementById("wa-list");
+      waListEl.innerHTML = WRAPPED_DATA.whatsapp
+        .map((w, i) => {
+          const pct = Math.max(14, Math.round((w.count / maxWa) * 100));
+          return `
+            <div class="wa-item reveal-left d${i + 1}">
+              <div class="wa-item-top">
+                <span class="wa-item-msg">${i + 1}. “${w.text}”</span>
+                <span class="wa-item-num">${w.count.toLocaleString("tr-TR")}</span>
+              </div>
+              <div class="wa-bar-track">
+                <div class="wa-bar-fill" data-width="${pct}%"></div>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      // Şarkı #3, #2, #1 Spotlight (Açıklamasız büyük fotoğraf)
+      [2, 1, 0].forEach((idx) => {
+        const song = WRAPPED_DATA.songs.list[idx];
+        if (!song) return;
+        document.getElementById(`slot-song-photo-${idx}`).innerHTML = buildPhotoFrame(song.image, null);
+        document.getElementById(`song-spot-title-${idx}`).textContent = song.title;
+        document.getElementById(`song-spot-artist-${idx}`).textContent = song.artist;
+      });
+
+      // Şarkılar İlk 5 Liste (Tıklayınca ilgili şarkıyı çalar)
+      const songsListEl = document.getElementById("songs-list");
+      songsListEl.innerHTML = WRAPPED_DATA.songs.list
+        .map(
+          (s, i) => `
+            <button type="button" class="media-row reveal-left d${i + 1}" data-play-song-row="${i}">
+              <div class="media-row-left">
+                <span class="rank-num rank-violet">${i + 1}</span>
+                <div style="min-width:0;">
+                  <div class="media-title">${s.title}</div>
+                  <div class="media-sub">${s.artist}</div>
+                </div>
+              </div>
+              <div class="song-row-action">
+                <div class="mini-eq" style="display:none;" aria-hidden="true"><span></span><span></span><span></span></div>
+                <span class="song-play-badge" aria-hidden="true">▶</span>
+              </div>
+            </button>
+          `
+        )
+        .join("");
+
+      // Mekan #3, #2, #1 Spotlight (Ziyaret sayısı YOK)
+      [2, 1, 0].forEach((idx) => {
+        const place = WRAPPED_DATA.places[idx];
+        if (!place) return;
+        document.getElementById(`slot-place-photo-${idx}`).innerHTML = buildPhotoFrame(place.image, null);
+        document.getElementById(`place-spot-name-${idx}`).textContent = place.name;
+        document.getElementById(`place-spot-memory-${idx}`).textContent = place.memory || "";
+      });
+
+      // Mekanlar İlk 5 Liste (Ziyaret sayısı YOK)
+      const placesListEl = document.getElementById("places-list");
+      placesListEl.innerHTML = WRAPPED_DATA.places
+        .map(
+          (p, i) => `
+            <div class="media-row reveal-left d${i + 1}">
+              <div class="media-row-left">
+                <span class="rank-num rank-cyan">0${i + 1}</span>
+                <div style="min-width:0;">
+                  <div class="media-title">${p.name}</div>
+                  <div class="media-sub">${p.memory}</div>
+                </div>
+              </div>
+            </div>
+          `
+        )
+        .join("");
+
+      // Anılar Galerisi (Açıklamalı 2x2)
+      const memEl = document.getElementById("memories-grid");
+      memEl.innerHTML = WRAPPED_DATA.memories
+        .map((m) => `<div class="memory-card-wrap">${buildPhotoFrame(m.image, m.caption || "")}</div>`)
+        .join("");
+
+      // Pengü, Final metinleri ve Ana Menü linki
+      document.getElementById("pengu-name").textContent = WRAPPED_DATA.pengu.name;
+      document.getElementById("pengu-bio").textContent = WRAPPED_DATA.pengu.bio;
+      document.getElementById("finale-note-text").textContent = WRAPPED_DATA.finaleNote;
+      const mainMenuBtn = document.getElementById("mainMenuBtn");
+      if (mainMenuBtn && WRAPPED_DATA.mainMenuUrl) {
+        mainMenuBtn.setAttribute("href", WRAPPED_DATA.mainMenuUrl);
+      }
+    }
+
+    /* =========================================================================
+       KODDAN SES YÖNETİCİSİ (ŞARKI #3, #2, #1 VE İLK 5 İÇİN)
+    ========================================================================= */
+    const audioPlayer = new Audio();
+    audioPlayer.loop = true;
+    audioPlayer.preload = "auto";
+
+    let currentTrackKey = null;
+    let activeRowIndex = null;
+    let toastTimer = null;
+
+    function showAudioToast(message) {
+      const toast = document.getElementById("audio-toast");
+      if (!toast) return;
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2400);
+    }
+
+    function updateSongRowsUI(playingIdx) {
+      activeRowIndex = playingIdx;
+      document.querySelectorAll("[data-play-song-row]").forEach((row) => {
+        const idx = parseInt(row.getAttribute("data-play-song-row"), 10);
+        const isPlaying = idx === playingIdx;
+        row.classList.toggle("is-active-track", isPlaying);
+        const eq = row.querySelector(".mini-eq");
+        const badge = row.querySelector(".song-play-badge");
+        if (eq) eq.style.display = isPlaying ? "inline-flex" : "none";
+        if (badge) badge.textContent = isPlaying ? "❚❚" : "▶";
+      });
+    }
+
+    function updateAudioPillsUI(activeSongIdx, isPlaying) {
+      document.querySelectorAll("[data-toggle-song]").forEach((btn) => {
+        const idx = parseInt(btn.getAttribute("data-toggle-song"), 10);
+        const label = btn.querySelector(".audio-pill-label");
+        if (!label) return;
+        if (idx === activeSongIdx && isPlaying) {
+          label.textContent = "Çalıyor • Duraklat";
+        } else {
+          label.textContent = "Şarkıyı Çal";
+        }
+      });
+    }
+
+    function playTrack(trackKey, src, startTime = 0, songSpotIdx = null) {
+      if (!src || src.trim() === "") {
+        stopAudio();
+        return false;
+      }
+      try {
+        if (currentTrackKey !== trackKey || audioPlayer.src !== new URL(src, window.location.href).href) {
+          audioPlayer.pause();
+          audioPlayer.src = src;
+          audioPlayer.currentTime = Number(startTime) || 0;
+        }
+        currentTrackKey = trackKey;
+        const playPromise = audioPlayer.play();
+        if (playPromise && typeof playPromise.then === "function") {
+          playPromise
+            .then(() => {
+              if (songSpotIdx !== null) updateAudioPillsUI(songSpotIdx, true);
+            })
+            .catch(() => {
+              if (songSpotIdx !== null) updateAudioPillsUI(songSpotIdx, false);
+            });
+        }
+        return true;
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function stopAudio() {
+      try {
+        audioPlayer.pause();
+      } catch (_) {}
+      currentTrackKey = null;
+      updateAudioPillsUI(null, false);
+      updateSongRowsUI(null);
+    }
+
+    /* =========================================================================
+       CANLI TARİH SAYACI (19 EYLÜL 2024 19:00'DAN BUGÜNE)
+    ========================================================================= */
+    const startTimestamp = new Date(WRAPPED_DATA.anniversaryISO).getTime();
+    let liveDateInterval = null;
+    let lastSecValue = -1;
+
+    function getElapsedParts() {
+      const diff = Math.max(0, Date.now() - startTimestamp);
+      const totalSecs = Math.floor(diff / 1000);
+      const days = Math.floor(totalSecs / 86400);
+      const hours = Math.floor((totalSecs % 86400) / 3600);
+      const mins = Math.floor((totalSecs % 3600) / 60);
+      const secs = totalSecs % 60;
+      return { days, hours, mins, secs };
+    }
+
+    function startDateCounterAnimation() {
+      if (liveDateInterval) clearInterval(liveDateInterval);
+      const target = getElapsedParts();
+      const duration = 900;
+      const startTime = performance.now();
+
+      const dEl = document.getElementById("cnt-days");
+      const hEl = document.getElementById("cnt-hours");
+      const mEl = document.getElementById("cnt-mins");
+      const sEl = document.getElementById("cnt-secs");
+
+      function step(now) {
+        const t = Math.min(1, (now - startTime) / duration);
+        const ease = 1 - Math.pow(1 - t, 3);
+        dEl.textContent = Math.floor(target.days * ease).toLocaleString("tr-TR");
+        hEl.textContent = String(Math.floor(target.hours * ease)).padStart(2, "0");
+        mEl.textContent = String(Math.floor(target.mins * ease)).padStart(2, "0");
+        sEl.textContent = String(Math.floor(target.secs * ease)).padStart(2, "0");
+
+        if (t < 1) {
+          requestAnimationFrame(step);
+        } else {
+          liveDateInterval = setInterval(() => {
+            const p = getElapsedParts();
+            dEl.textContent = p.days.toLocaleString("tr-TR");
+            hEl.textContent = String(p.hours).padStart(2, "0");
+            mEl.textContent = String(p.mins).padStart(2, "0");
+            sEl.textContent = String(p.secs).padStart(2, "0");
+            if (p.secs !== lastSecValue) {
+              lastSecValue = p.secs;
+              sEl.classList.remove("sec-pulse");
+              void sEl.offsetWidth;
+              sEl.classList.add("sec-pulse");
+            }
+          }, 1000);
+        }
+      }
+      requestAnimationFrame(step);
+    }
+
+    /* =========================================================================
+       SAYI YÜKSELME ANİMASYONU (WHATSAPP #3, #2, #1)
+    ========================================================================= */
+    function animateCountUp(el, targetValue) {
+      if (!el) return;
+      const duration = 950;
+      const start = performance.now();
+      function frame(now) {
+        const t = Math.min(1, (now - start) / duration);
+        const ease = 1 - Math.pow(1 - t, 3);
+        el.textContent = Math.floor(targetValue * ease).toLocaleString("tr-TR");
+        if (t < 1) requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    }
+
+    /* =========================================================================
+       SLAYT AKTİF / PASİF YÖNETİCİSİ (IntersectionObserver + Scroll Yedeği)
+    ========================================================================= */
+    const container = document.getElementById("reels");
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    let currentIndex = 0;
+
+    function handleSlideEnter(slide, idx) {
+      currentIndex = idx;
+      const trigger = slide.getAttribute("data-trigger");
+
+      // Tarih sayacı
+      if (trigger === "date") {
+        startDateCounterAnimation();
+      } else if (liveDateInterval) {
+        clearInterval(liveDateInterval);
+        liveDateInterval = null;
+      }
+
+      // WhatsApp #3, #2, #1 sayaçları
+      if (trigger && trigger.startsWith("wa-spot-")) {
+        const wIdx = parseInt(trigger.replace("wa-spot-", ""), 10);
+        const item = WRAPPED_DATA.whatsapp[wIdx];
+        if (item) {
+          animateCountUp(document.getElementById(`wa-spot-count-${wIdx}`), item.count);
+        }
+      }
+
+      // WhatsApp İlk 5 bar animasyonu
+      if (trigger === "wa-top5") {
+        slide.querySelectorAll(".wa-bar-fill").forEach((bar) => {
+          bar.style.width = bar.getAttribute("data-width");
+        });
+      }
+
+      // Şarkı slaytları ses yönetimi
+      const audioSongAttr = slide.getAttribute("data-audio-song");
+      const isTop5Song = slide.getAttribute("data-audio-top5") === "true";
+
+      if (audioSongAttr !== null) {
+        const sIdx = parseInt(audioSongAttr, 10);
+        const song = WRAPPED_DATA.songs.list[sIdx];
+        updateSongRowsUI(null);
+        if (song && song.audio && song.audio.trim() !== "") {
+          playTrack(`spot-${sIdx}`, song.audio, song.startTime, sIdx);
+        } else {
+          stopAudio();
+        }
+      } else if (isTop5Song) {
+        updateSongRowsUI(null);
+        if (WRAPPED_DATA.songs.top5Audio && WRAPPED_DATA.songs.top5Audio.trim() !== "") {
+          playTrack("top5", WRAPPED_DATA.songs.top5Audio, WRAPPED_DATA.songs.top5StartTime, null);
+        } else {
+          stopAudio();
+        }
+      } else {
+        stopAudio();
+      }
+
+      // Final kalp yağmuru
+      isFinaleActive = trigger === "finale";
+    }
+
+    function setActiveSlide(idx) {
+      slides.forEach((s, i) => {
+        const active = i === idx;
+        if (active && !s.classList.contains("is-active")) {
+          s.classList.add("is-active");
+          handleSlideEnter(s, i);
+        } else if (!active && s.classList.contains("is-active")) {
+          s.classList.remove("is-active");
+          // WhatsApp barlarını sıfırla ki tekrar girince animasyon oynasın
+          s.querySelectorAll(".wa-bar-fill").forEach((bar) => {
+            bar.style.width = "0%";
+          });
+        }
+      });
+    }
+
+    function goToSlide(idx) {
+      const clamped = Math.max(0, Math.min(slides.length - 1, idx));
+      slides[clamped].scrollIntoView({ behavior: "smooth" });
+    }
+
+    // IntersectionObserver ile kesin aktif slayt takibi
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.55) {
+            const idx = parseInt(entry.target.getAttribute("data-index"), 10);
+            setActiveSlide(idx);
+          }
+        });
+      },
+      { root: container, threshold: [0.55] }
+    );
+    slides.forEach((s) => observer.observe(s));
+
+    // Scroll yedeği (hızlı kaydırmalarda hiçbir slayt gizli kalmasın)
+    let scrollFallbackTimer = null;
+    container.addEventListener("scroll", () => {
+      clearTimeout(scrollFallbackTimer);
+      scrollFallbackTimer = setTimeout(() => {
+        const h = container.clientHeight || window.innerHeight;
+        const idx = Math.round(container.scrollTop / h);
+        if (idx >= 0 && idx < slides.length && idx !== currentIndex) {
+          setActiveSlide(idx);
+        }
+      }, 90);
+    }, { passive: true });
+
+    /* =========================================================================
+       ARKA PLAN PARÇACIKLARI & FİNAL KALPLERİ (CANVAS)
+    ========================================================================= */
+    let isFinaleActive = false;
+
+    function initAmbientCanvas() {
+      const canvas = document.getElementById("ambient-canvas");
+      const ctx = canvas.getContext("2d");
+      let w = 0, h = 0;
+      const particles = [];
+
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      }
+      resize();
+      window.addEventListener("resize", resize);
+
+      for (let i = 0; i < 28; i++) {
+        particles.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: 1.2 + Math.random() * 2.2,
+          vy: -0.18 - Math.random() * 0.32,
+          vx: (Math.random() - 0.5) * 0.2,
+          alpha: 0.2 + Math.random() * 0.45
+        });
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        particles.forEach((p) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.y < -10) {
+            p.y = h + 10;
+            p.x = Math.random() * w;
+          }
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(249, 168, 212, ${p.alpha})`;
+          ctx.fill();
+        });
+        requestAnimationFrame(draw);
+      }
+      draw();
+    }
+
+    function initHeartsCanvas() {
+      const canvas = document.getElementById("hearts-canvas");
+      const ctx = canvas.getContext("2d");
+      let w = 0, h = 0;
+      const hearts = [];
+
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      }
+      resize();
+      window.addEventListener("resize", resize);
+
+      function spawnHeart() {
+        hearts.push({
+          x: Math.random() * w,
+          y: h + 20,
+          size: 8 + Math.random() * 10,
+          vy: -0.8 - Math.random() * 1.1,
+          vx: (Math.random() - 0.5) * 0.5,
+          alpha: 0.75,
+          color: Math.random() > 0.5 ? "#f472b6" : "#fb7185"
+        });
+      }
+
+      function drawHeart(x, y, size, color, alpha) {
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = color;
+        ctx.translate(x, y);
+        ctx.beginPath();
+        ctx.moveTo(0, size * 0.3);
+        ctx.bezierCurveTo(size * 0.5, -size * 0.35, size, size * 0.25, 0, size);
+        ctx.bezierCurveTo(-size, size * 0.25, -size * 0.5, -size * 0.35, 0, size * 0.3);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      let frameCount = 0;
+      function loop() {
+        ctx.clearRect(0, 0, w, h);
+        if (isFinaleActive && frameCount % 16 === 0 && hearts.length < 28) {
+          spawnHeart();
+        }
+        frameCount++;
+
+        for (let i = hearts.length - 1; i >= 0; i--) {
+          const item = hearts[i];
+          item.x += item.vx;
+          item.y += item.vy;
+          item.alpha -= 0.0025;
+          if (item.y < -30 || item.alpha <= 0) {
+            hearts.splice(i, 1);
+          } else {
+            drawHeart(item.x, item.y, item.size, item.color, item.alpha);
+          }
+        }
+        requestAnimationFrame(loop);
+      }
+      loop();
+    }
+
+    /* =========================================================================
+       BAŞLATMA & ETKİLEŞİM DİNLEYİCİLERİ
+    ========================================================================= */
+    window.addEventListener("DOMContentLoaded", () => {
+      renderAllContent();
+      initAmbientCanvas();
+      initHeartsCanvas();
+
+      // Şarkı #3, #2, #1 Ses Kontrol Pilleri
+      document.querySelectorAll("[data-toggle-song]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const sIdx = parseInt(btn.getAttribute("data-toggle-song"), 10);
+          const song = WRAPPED_DATA.songs.list[sIdx];
+          if (!song || !song.audio || song.audio.trim() === "") {
+            showAudioToast("Koddan bu şarkıya ses dosyası ekle");
+            return;
+          }
+          const key = `spot-${sIdx}`;
+          if (currentTrackKey === key && !audioPlayer.paused) {
+            audioPlayer.pause();
+            updateAudioPillsUI(sIdx, false);
+          } else {
+            playTrack(key, song.audio, song.startTime, sIdx);
+          }
+        });
+      });
+
+      // İlk 5 Şarkı satırlarına tıklayınca o şarkıyı çal / duraklat
+      document.querySelectorAll("[data-play-song-row]").forEach((row) => {
+        row.addEventListener("click", () => {
+          const sIdx = parseInt(row.getAttribute("data-play-song-row"), 10);
+          const song = WRAPPED_DATA.songs.list[sIdx];
+          if (!song) return;
+
+          const rowKey = `row-${sIdx}`;
+          const hasAudio = Boolean(song.audio && song.audio.trim() !== "");
+
+          if (activeRowIndex === sIdx) {
+            if (hasAudio && !audioPlayer.paused) {
+              audioPlayer.pause();
+            }
+            currentTrackKey = null;
+            updateSongRowsUI(null);
+            return;
+          }
+
+          if (hasAudio) {
+            playTrack(rowKey, song.audio, song.startTime, null);
+            updateSongRowsUI(sIdx);
+          } else {
+            try { audioPlayer.pause(); } catch (_) {}
+            currentTrackKey = rowKey;
+            updateSongRowsUI(sIdx);
+            showAudioToast("Koddan bu şarkıya ses dosyası ekle");
+          }
+        });
+      });
+
+      // Aşağı kaydır ok butonları
+      document.querySelectorAll("[data-next]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          goToSlide(parseInt(btn.getAttribute("data-next"), 10));
+        });
+      });
+
+      // Klavye ok tuşları desteği
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowDown" || e.key === "PageDown") {
+          e.preventDefault();
+          goToSlide(currentIndex + 1);
+        } else if (e.key === "ArrowUp" || e.key === "PageUp") {
+          e.preventDefault();
+          goToSlide(currentIndex - 1);
+        }
+      });
+
+      // Final "Başa Dön" butonu
+      const backTopBtn = document.getElementById("btn-back-top");
+      if (backTopBtn) {
+        backTopBtn.addEventListener("click", () => {
+          container.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      }
+    });
+  </script>
+</body>
+</html>
